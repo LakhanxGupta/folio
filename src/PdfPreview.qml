@@ -30,6 +30,11 @@ Item {
             && bounds.x + bounds.width > 0 && bounds.x < view.width
     }
     function trackSelections() {
+        // Keep pooled delegates tracked while Qt can still reuse them.
+        for (const item of tracked) {
+            if (!Qt.isQtObject(item))
+                tracked.delete(item)
+        }
         function walk(item) {
             if (!item)
                 return
